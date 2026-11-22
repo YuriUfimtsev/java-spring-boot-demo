@@ -5,8 +5,6 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <!-- Две последовательные миграции проекта -->
-    <include file="changesets/001-create-books.xml" relativeToChangelogFile="true"/>
-    <include file="changesets/002-insert-books.xml" relativeToChangelogFile="true"/>
+    <include file="v1.0/changelog.xml" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>
