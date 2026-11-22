@@ -1,0 +1,24 @@
+### Приветствие
+GET http://localhost:8080/hello?name=Anna
+
+### Все книги
+GET http://localhost:8080/books
+
+### Одна книга
+GET http://localhost:8080/books/1
+
+### Книги с таким id нет, ответ 404
+GET http://localhost:8080/books/100
+
+### Добавить книгу
+POST http://localhost:8080/books
+Content-Type: application/json
+
+{
+  "title": "Head First Java",
+  "author": "Kathy Sierra",
+  "publishedYear": 2022
+}
+
+### Удалить книгу
+DELETE http://localhost:8080/books/4

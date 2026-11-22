@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: books-postgres
+    environment:
+      POSTGRES_DB: books
+      POSTGRES_USER: books
+      POSTGRES_PASSWORD: books
+    ports:
+      - "5432:5432"
+    volumes:
+      - books-data:/var/lib/postgresql/data
+
+volumes:
+  books-data:

@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/books
+    username: books
+    password: books
+
+logging:
+  level:
+    com.example.books: DEBUG
+    org.hibernate.SQL: DEBUG
