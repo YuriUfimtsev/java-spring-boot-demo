@@ -1,0 +1,10 @@
+{
+  "query": "mutation Create($input: NewBookInput!) { createBook(input: $input) { id title } }",
+  "variables": {
+    "input": {
+      "title": "Effective Java",
+      "author": "Joshua Bloch",
+      "publishedYear": 2018
+    }
+  }
+}

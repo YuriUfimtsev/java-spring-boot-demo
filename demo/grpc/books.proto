@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package catalog;
+option java_package = "example.catalog.grpc";
+option java_multiple_files = true;
+
+service Books {
+  rpc GetBook(GetBookRequest) returns (BookReply);
+}
+message GetBookRequest { int64 id = 1; }
+message BookReply {
+  int64 id = 1;
+  string title = 2;
+  string author = 3;
+  optional int32 published_year = 4;
+}

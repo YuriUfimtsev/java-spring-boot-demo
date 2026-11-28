@@ -1,0 +1,59 @@
+openapi: 3.0.3
+info:
+  title: Books API — чтение и создание книг
+  version: 1.0.0
+servers:
+  - url: /
+paths:
+  /books:
+    post:
+      operationId: createBook
+      summary: Создать книгу
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NewBookRequest' }
+            example: { title: Head First Java, author: Kathy Sierra, publishedYear: 2022 }
+      responses:
+        '201':
+          description: Книга создана
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BookResponse' }
+        '400':
+          description: Не удалось прочитать JSON
+  /books/{id}:
+    get:
+      operationId: findById
+      summary: Получить книгу по идентификатору
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, format: int64 }
+      responses:
+        '200':
+          description: Книга найдена
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BookResponse' }
+        '404':
+          description: Книга отсутствует
+components:
+  schemas:
+    NewBookRequest:
+      type: object
+      required: [title, author]
+      properties:
+        title: { type: string }
+        author: { type: string }
+        publishedYear: { type: integer, format: int32, nullable: true }
+    BookResponse:
+      type: object
+      required: [id, title, author]
+      properties:
+        id: { type: integer, format: int64 }
+        title: { type: string }
+        author: { type: string }
+        publishedYear: { type: integer, format: int32, nullable: true }

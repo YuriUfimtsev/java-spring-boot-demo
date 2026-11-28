@@ -1,0 +1,6 @@
+{
+  "query": "query Card($id: ID!) { book(id: $id) { id title author } }",
+  "variables": {
+    "id": "1"
+  }
+}

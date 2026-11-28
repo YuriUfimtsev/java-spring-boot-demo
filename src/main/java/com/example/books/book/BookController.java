@@ -1,6 +1,9 @@
 package com.example.books.book;
 
 import java.util.List;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.media.Content;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -30,6 +33,9 @@ public class BookController {
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Получить книгу по идентификатору")
+    @ApiResponse(responseCode = "200", description = "Книга найдена", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "404", description = "Книга отсутствует", content = @Content)
     public BookResponse findById(@PathVariable long id) {
         return BookResponse.from(bookService.findById(id));
     }
